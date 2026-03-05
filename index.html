@@ -1,0 +1,45 @@
+<html>
+<body>
+
+<h2>JavaScript Class Inheritance Example</h2>
+<p id="demo"></p>
+
+<script>
+
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  display() {
+    return "Name: " + this.name + "<br>Age: " + this.age;
+  }
+
+  static info() {
+    return "This is a Person Class";
+  }
+}
+
+class Student extends Person {
+  constructor(name, age, grade) {
+    super(name, age);
+    this.grade = grade;
+  }
+
+  showGrade() {
+    return "Grade: " + this.grade;
+  }
+}
+
+let student1 = new Student("Rahul", 14, "9th");
+
+document.getElementById("demo").innerHTML =
+  Person.info() + "<br><br>" + 
+  student1.display() + "<br>" +
+  student1.showGrade();
+
+</script>
+
+</body>
+</html>
